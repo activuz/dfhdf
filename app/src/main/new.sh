@@ -1,0 +1,1 @@
+adb shell pm enable com.project.healthsettings/com.project.healthsettings.MainActivity

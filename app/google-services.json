@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "873726441613",
+    "project_id": "oila-nazorati",
+    "storage_bucket": "oila-nazorati.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:873726441613:android:3d199375afa6a3871d0ac4",
+        "android_client_info": {
+          "package_name": "com.project.healthsettings"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCEUQtzaJljrtORfIahPCZm2MWyjTMhbyw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
