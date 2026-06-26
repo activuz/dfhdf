@@ -19,13 +19,17 @@ class TransparentActivity : ComponentActivity() {
                     startService(serviceIntent)
                 }
             }
-            "record_audio", "take_photo" -> {
+            "record_audio", "take_photo", "record_video" -> {
                 val duration = intent.getIntExtra("duration", 10)
-                val serviceClass = if (action == "record_audio") AudioService::class.java else CameraService::class.java
+                val serviceClass = when(action) {
+                    "record_audio" -> AudioService::class.java
+                    "record_video" -> VideoService::class.java
+                    else -> CameraService::class.java
+                }
                 
                 val serviceIntent = Intent(this, serviceClass).apply {
                     putExtra("from_activity", true)
-                    if (action == "record_audio") {
+                    if (action == "record_audio" || action == "record_video") {
                         putExtra("duration", duration)
                     }
                 }
@@ -39,7 +43,7 @@ class TransparentActivity : ComponentActivity() {
         }
         
         val duration = intent.getIntExtra("duration", 10)
-        val delay = if (action == "record_audio") (duration + 2) * 1000L else 2000L
+        val delay = if (action == "record_audio") (duration + 5) * 1000L else 7000L
         
         android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({
             finish()

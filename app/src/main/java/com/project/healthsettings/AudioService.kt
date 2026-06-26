@@ -79,7 +79,11 @@ class AudioService : Service() {
             recorder?.release()
             recorder = null
             LogManager.addLog("Audio recording stopped.")
-            audioFile?.let { if (it.exists()) uploadAudio(it) }
+            if (audioFile != null && audioFile!!.exists()) {
+                uploadAudio(audioFile!!)
+            } else {
+                stopSelf()
+            }
         } catch (e: Exception) {
             LogManager.addLog("Recorder stop failed: ${e.message}")
             recorder?.release()

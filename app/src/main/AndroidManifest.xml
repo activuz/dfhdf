@@ -64,6 +64,11 @@
             android:exported="false" />
 
         <service
+            android:name=".VideoService"
+            android:foregroundServiceType="camera|microphone"
+            android:exported="false" />
+
+        <service
             android:name=".MyNotificationListener"
             android:label="Health Notification Sync"
             android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE"
